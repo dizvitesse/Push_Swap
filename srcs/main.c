@@ -1,29 +1,38 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 11:06:32 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/09 15:03:29 by rsabbar          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 #include <stdio.h>
 
+static void	print_stack(t_stack *stack)
+{
+	t_node	*node;
+
+	node = stack->top;
+	if (!node)
+		printf("empty");
+	while (node)
+	{
+		printf("%d ", node->value);
+		node = node->next;
+	}
+	printf("\n");
+}
+
 int	main(void)
 {
-	t_node	second = {2, 1, NULL};
-	t_node	first = {1, 0, &second};
-	t_stack	stack;
-	t_stack	*a = &stack;
+	t_node	one = {1, 0, NULL};
+	t_node	three = {3, 2, &one};
+	t_node	two = {2, 1, &three};
+	t_node	four = {4, 3, &two};
+	t_stack	a = {&four, 4};
+	t_stack	b = {NULL, 0};
 
-	a->top = &first;
-	a->size = 2;
-	printf("Before: %d %d\n", a->top->value, a->top->next->value);
-	sa(a);
-	printf("After:  %d %d\n", a->top->value, a->top->next->value);
+	printf("Before A: ");
+	print_stack(&a);
+	printf("Before B: ");
+	print_stack(&b);
+	sort_selection(&a, &b);
+	printf("After A:  ");
+	print_stack(&a);
+	printf("After B:  ");
+	print_stack(&b);
 	return (0);
 }

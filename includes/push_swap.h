@@ -6,7 +6,7 @@
 /*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:38 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/09 16:47:42 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:58:10 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,18 @@ typedef struct s_stack
 void	sa(t_stack *a);
 void	sb(t_stack *b);
 void	ss(t_stack *a, t_stack *b);
+//push
+void    pa(t_stack *a, t_stack *b);
+void    pb(t_stack *a, t_stack *b);
+//rotate
+void    ra(t_stack *a);
+void    rb(t_stack *b);
+void    rr(t_stack *a, t_stack *b);
+//reverse_rotate
+void    rra(t_stack *a);
+void    rrb(t_stack *b);
+void    rrr(t_stack *a, t_stack *b);
+//simple
+void    sort_selection(t_stack *a, t_stack *b);
 
 #endif
