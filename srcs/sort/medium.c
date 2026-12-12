@@ -6,7 +6,7 @@
 /*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:06:22 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/11 18:17:56 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/12 10:54:49 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,52 @@ static  void    assign_ranks(t_stack *a)
 }
 static  void    push_chunk(t_stack *a, t_stack *b, int low, int high)
 {
+    int pushed;
+    
+    pushed = 0;
+    /*-- (high - low + 1) rah hiya chunk size --*/
+    while(a->top && pushed < high - low + 1)
+    {
+        if(a->top->index < low || a->top->index > high)
+            ra(a);
+        else
+        {
+            pb(a, b);
+            pushed++;
+        }
+    }
 }
-
+/* had function kat9aleb lina 3la akbar value  bach ndiro liha push f stack a*/
+static int  find_max(t_stack *b)
+{
+    t_node *current;
+    int max_index;
+    int max_pos;
+    int pos;
+    
+    current = b->top;
+    max_index = current->index;
+    max_pos = 0;
+    pos = 0;
+    while(current)
+    {
+        if(current->index > max_index)
+        {
+            max_index = current->index;
+            max_pos = pos;
+        }
+        current = current->next;
+        pos++;
+    }
+    return(max_pos);
+}
 void    sort_chunks(t_stack *a, t_stack *b)
 {
     int chunk_size;
     int low;
-    int high;
-    int pushed;
-    
+    int high;   
+    int max_pos;
+
     if (!a || !a->top || !b)
         return;
     assign_ranks(a);
@@ -62,18 +99,19 @@ void    sort_chunks(t_stack *a, t_stack *b)
     while(a->top)
     {
         high = low + chunk_size - 1;
-        pushed = 0;
-        while(a->top && pushed < chunk_size)
-        {
-        if (a->top->index < low && a->top->index > high)
-            ra(a);
-        else
-        {
-            pb(a, b);
-            pushed++;
-        }
+        /* -function push_chunk hiya fin kaydar process kaywli stack b li 3amer- */
+        push_chunk(a, b, low, high);
         low = high + 1;
+    }  
+    /* db ghadi nratbo values f stack b using find_max */
+    while(b->top)
+    {
+        max_pos = find_max(b);
+        while(max_pos > 0)
+        {
+            rb(b);
+            max_pos--;
         }
+        pa(a,b);
     }
-    
 }
