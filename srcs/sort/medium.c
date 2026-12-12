@@ -6,7 +6,7 @@
 /*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:06:22 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/12 10:54:49 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/12 12:09:30 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static  void    assign_ranks(t_stack *a)
     while(current)
     {
         current->index = count_smaller(a, current->value);
-        current = a->top;
+        current = current->next;
     }
 }
 static  void    push_chunk(t_stack *a, t_stack *b, int low, int high)
@@ -85,6 +85,7 @@ void    sort_chunks(t_stack *a, t_stack *b)
     int low;
     int high;   
     int max_pos;
+    int move;
 
     if (!a || !a->top || !b)
         return;
@@ -103,15 +104,28 @@ void    sort_chunks(t_stack *a, t_stack *b)
         push_chunk(a, b, low, high);
         low = high + 1;
     }  
-    /* db ghadi nratbo values f stack b using find_max */
+    /* db ghadi nratbo values f stack b using find_max
+    o khasna no9so 3adad dial operation */
     while(b->top)
     {
         max_pos = find_max(b);
-        while(max_pos > 0)
+        if(max_pos <= b->size / 2)
         {
-            rb(b);
-            max_pos--;
+            while (max_pos > 0)
+            {
+                rb(b);
+                max_pos--;
+            }
         }
-        pa(a,b);
+        else
+        {
+            move = b->size - max_pos;
+            while (move > 0)
+            {
+                rrb(b);
+                move--;
+            }
+        }
+        pa(a, b);
     }
 }
