@@ -6,7 +6,7 @@
 /*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:06:25 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/14 16:44:43 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/16 12:34:57 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int      find_min(t_stack *a)
     }
     return(min_pos);
 }
-static void     min_to_top(t_stack *a, int min_pos)
+void     move_to_top(t_stack *a, int min_pos)
 {
     int     move;
 
@@ -82,7 +82,7 @@ void    selection_sort(t_stack *a, t_stack *b)
     while(a->size > 2 && !is_sorted(a))
     {
         min_pos = find_min(a);
-        min_to_top(a,min_pos);
+        move_to_top(a,min_pos);
         pb(a, b);
     }
     if(a->size == 2 && !is_sorted(a))
