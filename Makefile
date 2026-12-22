@@ -16,3 +16,17 @@ SRCS = src/push_swap.c src/utils.c src/stack/free_stacks.c src/stack/stack_init.
 
 OBJS = $(SRCS:.c=.o)
 
+all : $(NAME)
+
+$(NAME) :  $(LIBFT) $(PRINTF) $(OBJS)
+    $(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(PRINTF) -o $(NAME)
+
+$(LIBFT) :
+    $(MAKE) -C $(LIBFT_DIR)
+
+$(PRINTF) :
+    $(MAKE) -C $(PRINTF_DIR)
+
+%o : %.c include/push_swap.h 
+    $(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
