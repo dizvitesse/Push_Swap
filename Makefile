@@ -30,3 +30,16 @@ $(PRINTF) :
 %o : %.c include/push_swap.h 
     $(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+clean :
+    rm -f $(OBJS)
+    $(MAKE) -C $(LIBFT_DIR) clean
+    $(MAKE) -C $(PRINTF_DIR) clean
+
+fclean : clean
+    rm -f $(NAME)
+    $(MAKE) -C $(LIBFT_DIR) fclean
+    $(MAKE) -C $(PRINTF_DIR) fclean
+
+re : fclean all
+
+.PHONY : clean
