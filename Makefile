@@ -9,3 +9,10 @@ PRINTF_DIR = printf
 LIBFT = $(LIBFT_DIR)/libft.a 
 PRINTF = $(PRINTF_DIR)/libftprintf.a
 
+SRCS = src/push_swap.c src/utils.c src/stack/free_stacks.c src/stack/stack_init.c \
+        src/helper/assign_rank.c src/sort/adaptive.c src/sort/simple.c src/sort/medium.c \
+        src/sort/complex.c src/sort/disorder.c src/ops/push.c src/ops/swap.c \
+        src/ops/rotate.c src/ops/reverse_rotate.c
+
+OBJS = $(SRCS:.c=.o)
+
