@@ -1,0 +1,106 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 11:05:38 by rsabbar           #+#    #+#             */
+/*   Updated: 2026/12/25 11:40:38 by rsabbar          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include "../libft/libft.h"
+# include "../printf/ft_printf.h"
+# include <limits.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+typedef struct s_node
+{
+	int				value;
+	int				index;
+	struct s_node	*next;
+}					t_node;
+
+typedef struct s_stack
+{
+	t_node			*top;
+	int				size;
+
+}					t_stack;
+
+typedef struct s_config
+{
+	int				strategy;
+	int				bench;
+}					t_config;
+
+typedef struct s_data
+{
+	t_stack			*a;
+	t_stack			*b;
+	t_config		config;
+}					t_data;
+
+/* tmp */
+int					print_node(t_node *node);
+
+/*-----operation-----*/
+// swap
+void				sa(t_stack *a);
+void				sb(t_stack *b);
+void				ss(t_stack *a, t_stack *b);
+// push
+void				pa(t_stack *a, t_stack *b);
+void				pb(t_stack *a, t_stack *b);
+
+// rotate
+void				ra(t_stack *a);
+void				rb(t_stack *b);
+void				rr(t_stack *a, t_stack *b);
+// reverse_rotate
+void				rra(t_stack *a);
+void				rrb(t_stack *b);
+void				rrr(t_stack *a, t_stack *b);
+
+/*-----sorting-----*/
+void				simple(t_stack *a, t_stack *b);
+void				medium(t_stack *a, t_stack *b);
+void				complex(t_stack *a, t_stack *b);
+void				adaptive_strategy(t_stack *a, t_stack *b, double inversion);
+double				compute_disorder(t_stack *a);
+void				assign_ranks(t_stack *a);
+
+/* -----------stack------------- */
+t_stack				*stack_init(void);
+void				stack(t_data *data);
+void				add_node_back(t_node **head, t_node *new);
+int					append_data(t_stack *stack, int value);
+t_node				*creat_node(int value);
+
+/* -----free-------- */
+void				free_stack(t_stack *s);
+void				free_data(t_data *data);
+void				exit_error(t_data *data);
+void				free_split(char **tokens);
+
+/* ------------utils------------ */
+t_node				*find_last_node(t_node *list);
+int					is_valid_input(char *tok);
+int					arg_is_flag(char *str);
+int					check_strategy(char *arg);
+void				strategy_else(t_data *data);
+int					has_dup(t_stack *a);
+
+/* ------parsing------------ */
+void				parse_flag(char *arg, t_data *data);
+void				parse_token(char *tok, t_data *data, char **tokens);
+void				parse_arg(char *arg, t_data *data);
+void				parse_args(int argc, char **argv, t_data *data);
+
+#endif
