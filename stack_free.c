@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   free_stacks.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:43:34 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/18 10:43:35 by yait-elm         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:15:25 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "push_swap.h"
 
 void    free_stack(t_stack *s)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:40:15 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/18 09:40:17 by yait-elm         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:30:08 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/push_swap.h"
+#include "push_swap.h"
 
 void    parse_flag(char *arg, t_data *data)
 {
@@ -31,23 +31,6 @@ void    parse_token(char *tok, t_data *data, char **tokens)
     }
 }
 
-int print_node(t_node *node)
-{
-    if (!node)
-    {
-        ft_printf("top of stack is NULL");
-        return (1337);
-    }
-    ft_printf("-----nodes-----\n");
-    while (node)
-    {
-        ft_printf("%d  -->> ", node->value);
-        node = node->next;
-    }
-    ft_printf("NULL\n");
-    return 1;
-}
-
 void    parse_arg(char *arg, t_data *data)
 {
     char **tokens;
@@ -59,7 +42,7 @@ void    parse_arg(char *arg, t_data *data)
     if(!tokens[0])
     {
         free_split(tokens);
-        exit_error(data);//to improve
+        exit_error(data);
     }
     i = 0;
     while(tokens[i])
@@ -83,24 +66,23 @@ void    parse_args(int argc, char **argv, t_data *data)
             parse_arg(argv[i], data);
         i++;
     }
+    if(has_dup(data->a))
+        exit_error(data);
 }
 
 int main(int argc, char **argv)
 {
     t_data data;
-    double disorder;
+    float disorder;
 
     if(argc < 2)
         return (0);
-    /*--we should initialize the 2 stacks--*/
     stack(&data);
     parse_args(argc, argv, &data);
     disorder = compute_disorder(data.a);
-    print_node(data.a->top);
-    printf("the disorder of given input is : %lf\n", disorder);
-    //if(data.config.strategy == 0)
-    //    adaptive_strategy(data.a, data.b, disorder);
-    //else
-    //    strategy_else(&data);
-    //ft_printf("hello");
+    if(data.config.strategy == 0)
+        adaptive_strategy(data.a, data.b, disorder);
+    else
+        strategy_else(&data);
+    free_data(&data);
 }

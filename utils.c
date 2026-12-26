@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 11:31:37 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/20 11:31:39 by yait-elm         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:30:04 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/push_swap.h"
+#include "push_swap.h"
 
 int check_strategy(char *arg)
 {
@@ -65,7 +65,7 @@ void    strategy_else(t_data *data)
     else if(data->config.strategy == 2)
         medium(data->a, data->b);
     else if(data->config.strategy == 3)
-        sort_radix(data->a, data->b);
+        complex(data->a, data->b);
     else
         exit_error(data);
 }

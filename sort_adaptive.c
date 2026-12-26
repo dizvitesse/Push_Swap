@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   adaptive.c                                         :+:      :+:    :+:   */
+/*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:37:55 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/25 11:19:13 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/25 15:13:54 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "push_swap.h"
 
 void	adaptive_strategy(t_stack *a, t_stack *b, double inversion)
 {
@@ -23,6 +23,6 @@ void	adaptive_strategy(t_stack *a, t_stack *b, double inversion)
 		else if (inversion >= 0.2 && inversion < 0.5)
 			medium(a, b);
 		else
-			sort_radix(a, b);
+			complex(a, b);
 	}
 }

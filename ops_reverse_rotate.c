@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:52 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 11:15:49 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/25 15:07:56 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "push_swap.h"
 
 static t_node	*find_before_last(t_node *node)
 {

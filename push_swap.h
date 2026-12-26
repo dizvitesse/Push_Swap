@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:38 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 11:40:38 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/25 14:57:31 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "../libft/libft.h"
-# include "../printf/ft_printf.h"
+# include "libft/libft.h"
+# include "printf/ft_printf.h"
 # include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -73,7 +73,7 @@ void				simple(t_stack *a, t_stack *b);
 void				medium(t_stack *a, t_stack *b);
 void				complex(t_stack *a, t_stack *b);
 void				adaptive_strategy(t_stack *a, t_stack *b, double inversion);
-double				compute_disorder(t_stack *a);
+float				compute_disorder(t_stack *a);
 void				assign_ranks(t_stack *a);
 
 /* -----------stack------------- */
@@ -96,6 +96,7 @@ int					arg_is_flag(char *str);
 int					check_strategy(char *arg);
 void				strategy_else(t_data *data);
 int					has_dup(t_stack *a);
+void				print_disorder(float dis);
 
 /* ------parsing------------ */
 void				parse_flag(char *arg, t_data *data);

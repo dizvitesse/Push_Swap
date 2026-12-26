@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   sort_disorder.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 09:59:12 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/25 10:49:20 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/25 15:13:45 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/push_swap.h"
+#include "push_swap.h"
 
-double	compute_disorder(t_stack *a)
+float	compute_disorder(t_stack *a)
 {
-	double	mistakes;
-	double	total_pairs;
+	int	mistakes;
+	int	total_pairs;
 	t_node	*first;
 	t_node	*second;
 
@@ -34,5 +34,5 @@ double	compute_disorder(t_stack *a)
 		}
 		first = first->next;
 	}
-	return (mistakes / total_pairs);
+	return ((float)mistakes / (float)total_pairs);
 }
