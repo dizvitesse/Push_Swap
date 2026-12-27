@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*   libft_ft_strncmp.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 19:04:04 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/10/28 11:54:11 by yait-elm         ###   ########.fr       */
+/*   Updated: 2026/12/27 15:59:11 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-
+#include "push_swap.h"
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
