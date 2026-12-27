@@ -92,7 +92,7 @@ void	medium(t_stack *a, t_stack *b)
 		return ;
 	assign_ranks(a);
 	chunk_size = 1;
-	while ((long)chunk_size * chunk_size < a->size)
+	while (chunk_size * chunk_size < a->size)
 		chunk_size++;
 	low = 0;
 	while (a->top)
