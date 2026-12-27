@@ -26,7 +26,7 @@ $(LIBFT):
 $(PRINTF) :
 	$(MAKE) -C $(PRINTF_DIR)
 
-%.o : %.c include/push_swap.h
+%.o : %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 clean :
 	rm -f $(OBJS)
