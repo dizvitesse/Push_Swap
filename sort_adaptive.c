@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-void	adaptive_strategy(t_stack *a, t_stack *b, double inversion)
+void	adaptive_strategy(t_stack *a, t_stack *b, float disorder)
 {
 	if (a->size <= 5)
 		simple(a, b);
 	else
 	{
-		if (inversion < 0.2)
+		if (disorder < 0.2)
 			simple(a, b);
-		else if (inversion >= 0.2 && inversion < 0.5)
+		else if (disorder >= 0.2 && disorder < 0.5)
 			medium(a, b);
 		else
 			complex(a, b);
