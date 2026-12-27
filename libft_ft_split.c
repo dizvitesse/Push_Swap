@@ -6,95 +6,87 @@
 /*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 15:17:46 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/27 15:59:11 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/27 16:16:23 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-static int	count_words(char const *s, char c)
+
+static size_t	count_words(char const *s, char c)
 {
-	int	i;
-	int	count;
+	size_t	i;
+	size_t	count;
 
 	i = 0;
 	count = 0;
 	while (s[i])
 	{
-		while (s[i] && (s[i] == c))
-			i++;
-		if (s[i])
+		if (s[i] != c && (i == 0 || s[i - 1] == c))
 			count++;
-		while (s[i] && s[i] != c)
-			i++;
+		i++;
 	}
 	return (count);
 }
 
-static int	word_len(char const *s, char c)
+static size_t	skip_separator(char const *s, size_t i, char c)
 {
-	int	i;
-
-	i = 0;
-	while (s[i] && !(s[i] == c))
-	{
+	while (s[i] && s[i] == c)
 		i++;
-	}
 	return (i);
 }
 
-static char	**free_string(char **s, int c)
-{
-	while (c > 0)
-	{
-		c--;
-		free(s[c]);
-	}
-	free(s);
-	return (NULL);
-}
-
-static char	*allocation(char const *s, char c, int *i)
+static char	*get_word(char const *s, size_t start, size_t len)
 {
 	char	*word;
-	int		len;
-	int		j;
+	size_t	i;
 
-	j = 0;
-	len = word_len(s + (*i), c);
-	word = (char *)malloc((len + 1) * sizeof(char));
+	word = malloc(len + 1);
 	if (!word)
 		return (NULL);
-	while (j < len)
-		word[j++] = s[(*i)++];
-	word[j] = '\0';
+	i = 0;
+	while (i < len)
+	{
+		word[i] = s[start + i];
+		i++;
+	}
+	word[i] = '\0';
 	return (word);
+}
+
+static void	*free_words(char **result, size_t j)
+{
+	while (j > 0)
+		free(result[--j]);
+	free(result);
+	return (NULL);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**strings;
-	int		i;
-	int		j;
+	char	**result;
+	size_t	i;
+	size_t	j;
+	size_t	start;
 
 	if (!s)
 		return (NULL);
-	strings = (char **)malloc((count_words(s, c) + 1) * sizeof(char *));
-	if (!strings)
+	result = malloc((count_words(s, c) + 1) * sizeof(char *));
+	if (!result)
 		return (NULL);
 	i = 0;
 	j = 0;
-	while (s[i])
+	while (j < count_words(s, c))
 	{
-		while (s[i] && (s[i] == c))
+		i = skip_separator(s, i, c);
+		start = i;
+		while (s[i] && s[i] != c)
 			i++;
-		if (s[i])
-		{
-			strings[j] = allocation(s, c, &i);
-			if (!strings[j])
-				return (free_string(strings, j));
-			j++;
-		}
+		result[j] = get_word(s, start, i - start);
+		if (!result[j])
+			return (free_words(result, j));
+		j++;
 	}
-	strings[j] = 0;
-	return (strings);
+	result[j] = NULL;
+	return (result);
 }
+
