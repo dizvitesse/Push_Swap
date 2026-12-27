@@ -13,8 +13,6 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h"
-# include "printf/ft_printf.h"
 # include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -104,4 +102,11 @@ void				parse_token(char *tok, t_data *data, char **tokens);
 void				parse_arg(char *arg, t_data *data);
 void				parse_args(int argc, char **argv, t_data *data);
 
+/* ------libft------------ */
+int	ft_atoi(const char *str, int *value);
+int	ft_isalpha(int c);
+int	ft_isdigit(int c);
+char	**ft_split(char const *s, char c);
+size_t	ft_strlen(const char *str);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
 #endif
