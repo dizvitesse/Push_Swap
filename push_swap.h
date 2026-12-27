@@ -70,7 +70,7 @@ void				rrr(t_stack *a, t_stack *b);
 void				simple(t_stack *a, t_stack *b);
 void				medium(t_stack *a, t_stack *b);
 void				complex(t_stack *a, t_stack *b);
-void				adaptive_strategy(t_stack *a, t_stack *b, double inversion);
+void				adaptive_strategy(t_stack *a, t_stack *b, float disorder);
 float				compute_disorder(t_stack *a);
 void				assign_ranks(t_stack *a);
 
