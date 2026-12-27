@@ -46,8 +46,6 @@ void    add_node_back(t_node **head, t_node *new)
         return ;
     }
     last_node = find_last_node(*head);
-    if(!last_node)
-        (*head)->next = new;
     last_node->next = new;
 }
 
