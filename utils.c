@@ -40,6 +40,8 @@ int     is_valid_input(char *tok)
     i = 0;
     if(tok[i] == '-')
         i++;
+    if (!ft_isdigit(tok[i]))
+        return (0);
     while(tok[i])
     {
         if(!ft_isdigit(tok[i]))
