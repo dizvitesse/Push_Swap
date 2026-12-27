@@ -14,9 +14,9 @@
 # define PUSH_SWAP_H
 
 # include <limits.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdarg.h>
 
 typedef struct s_node
 {
@@ -102,11 +102,20 @@ void				parse_token(char *tok, t_data *data, char **tokens);
 void				parse_arg(char *arg, t_data *data);
 void				parse_args(int argc, char **argv, t_data *data);
 
-/* ------libft------------ */
+/* ------libft------- */
 int	ft_atoi(const char *str, int *value);
 int	ft_isalpha(int c);
 int	ft_isdigit(int c);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
 char	**ft_split(char const *s, char c);
 size_t	ft_strlen(const char *str);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
+
+/* ------printf------- */
+int	ft_printf(const char *format, ...);
+int	ft_putchar(int c);
+int	ft_puthex(unsigned long n, const char *base);
+int	ft_putnbr(long long n);
+int	ft_putptr(void *p);
+int	ft_putstr(const char *s);
+int	format_handler(va_list *vl, char format);
 #endif
