@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft_ft_split.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 15:17:46 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/27 16:16:23 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 11:35:40 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,4 +89,3 @@ char	**ft_split(char const *s, char c)
 	result[j] = NULL;
 	return (result);
 }
-

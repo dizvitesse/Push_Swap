@@ -15,12 +15,18 @@
 t_stack *stack_init(void)
 {
     t_stack *s;
-
+    int i ;
     s = malloc(sizeof(t_stack));
     if(!s)
         return (NULL);
     s->top = NULL;
     s->size = 0;
+    i = 0;
+    while(i < 11)
+    {
+        s->count[i] = 0;
+        i++;
+    }
     return (s);
 }
 
@@ -46,6 +52,8 @@ void    add_node_back(t_node **head, t_node *new)
         return ;
     }
     last_node = find_last_node(*head);
+    if(!last_node)
+        (*head)->next = new;
     last_node->next = new;
 }
 

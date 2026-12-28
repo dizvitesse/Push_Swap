@@ -12,6 +12,20 @@
 
 #include "push_swap.h"
 
+int	is_sorted(t_stack *a)
+{
+	t_node	*current;
+
+	current = a->top;
+	while (current && current->next)
+	{
+		if (current->value > current->next->value)
+			return (0);
+		current = current->next;
+	}
+	return (1);
+}
+
 void	assign_ranks(t_stack *a)
 {
 	t_node	*current;
@@ -50,15 +64,4 @@ int	has_dup(t_stack *a)
 		cur = cur->next;
 	}
 	return (0);
-}
-
-void    print_disorder(float dis)
-{
-    int scaled;
-
-    scaled = (int)(dis * 100 * 100 + 0.5f);
-    ft_printf("%d.", scaled / 100);
-    if(scaled % 100 < 10)
-        ft_printf("0");
-    ft_printf("%d%%", scaled % 100);
 }

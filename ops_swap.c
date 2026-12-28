@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   ops_swap.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:06:01 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:07:52 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 14:56:48 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,17 +30,27 @@ static int	swap_stack(t_stack *stack)
 void	sa(t_stack *a)
 {
 	if (swap_stack(a) == 1)
-		ft_printf("sa\n");
+	{
+		write(1, "sa\n", 3);
+		a->count[SA]++;
+	}
 }
 
 void	sb(t_stack *b)
 {
 	if (swap_stack(b) == 1)
-		ft_printf("sb\n");
+	{
+		write(1, "sb\n", 3);
+		b->count[SB]++;
+	}
 }
 
 void	ss(t_stack *a, t_stack *b)
 {
 	if (swap_stack(a) && swap_stack(b))
-		ft_printf("ss\n");
+	{
+		write(1, "ss\n", 3);
+		a->count[SS]++;
+		b->count[SS]++;
+	}
 }

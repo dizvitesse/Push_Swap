@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:49:18 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:14:10 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 11:51:30 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,27 +59,13 @@ static void	move_to_top(t_stack *a, int min_pos)
 	}
 }
 
-static int	is_sorted(t_stack *a)
-{
-	t_node	*current;
-
-	current = a->top;
-	while (current && current->next)
-	{
-		if (current->value > current->next->value)
-			return (0);
-		current = current->next;
-	}
-	return (1);
-}
-
 void	simple(t_stack *a, t_stack *b)
 {
 	int	min_pos;
 
 	if (!a || !a->top || !b)
 		return ;
-	while (a->size > 2 && !is_sorted(a))
+	while (a->size > 2)
 	{
 		min_pos = find_min(a);
 		move_to_top(a, min_pos);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:38 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 14:57:31 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 15:03:41 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,26 @@
 # define PUSH_SWAP_H
 
 # include <limits.h>
+# include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stdarg.h>
+
+#define SA 0
+#define SB 1
+#define SS 2
+#define PA 3
+#define PB 4
+#define RA 5
+#define RB 6
+#define RR 7
+#define RRA 8
+#define RRB 9
+#define RRR 10
+
+#define ADAPTIVE 0
+#define SIMPLE 1
+#define MEDIUM 2
+#define COMPLEX 3
 
 typedef struct s_node
 {
@@ -29,7 +46,7 @@ typedef struct s_stack
 {
 	t_node			*top;
 	int				size;
-
+	int				count[11];
 }					t_stack;
 
 typedef struct s_config
@@ -71,8 +88,9 @@ void				simple(t_stack *a, t_stack *b);
 void				medium(t_stack *a, t_stack *b);
 void				complex(t_stack *a, t_stack *b);
 void				adaptive_strategy(t_stack *a, t_stack *b, float disorder);
-float				compute_disorder(t_stack *a);
 void				assign_ranks(t_stack *a);
+float				compute_disorder(t_stack *a);
+int					is_sorted(t_stack *a);
 
 /* -----------stack------------- */
 t_stack				*stack_init(void);
@@ -94,7 +112,7 @@ int					arg_is_flag(char *str);
 int					check_strategy(char *arg);
 void				strategy_else(t_data *data);
 int					has_dup(t_stack *a);
-void				print_disorder(float dis);
+void    print_bench(t_data *data, float disorder);
 
 /* ------parsing------------ */
 void				parse_flag(char *arg, t_data *data);
@@ -102,20 +120,11 @@ void				parse_token(char *tok, t_data *data, char **tokens);
 void				parse_arg(char *arg, t_data *data);
 void				parse_args(int argc, char **argv, t_data *data);
 
-/* ------libft------- */
-int	ft_atoi(const char *str, int *value);
-int	ft_isalpha(int c);
-int	ft_isdigit(int c);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-char	**ft_split(char const *s, char c);
-size_t	ft_strlen(const char *str);
-
-/* ------printf------- */
-int	ft_printf(const char *format, ...);
-int	ft_putchar(int c);
-int	ft_puthex(unsigned long n, const char *base);
-int	ft_putnbr(long long n);
-int	ft_putptr(void *p);
-int	ft_putstr(const char *s);
-int	format_handler(va_list *vl, char format);
+/* ------libft--------- */
+int					ft_atoi(const char *str, int *value);
+int					ft_isalpha(int c);
+int					ft_isdigit(int c);
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
+char				**ft_split(char const *s, char c);
+size_t				ft_strlen(const char *str);
 #endif

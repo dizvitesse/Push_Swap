@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*   ops_reverse_rotate.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:52 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:07:56 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 14:51:43 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,17 +41,29 @@ static int	reverse_rotate_stack(t_stack *s)
 void	rra(t_stack *a)
 {
 	if (reverse_rotate_stack(a))
-		ft_printf("rra\n");
+	{
+		
+		write(1, "rra\n", 4);
+		a->count[RRA]++;
+	}
 }
 
 void	rrb(t_stack *b)
 {
 	if (reverse_rotate_stack(b))
-		ft_printf("rrb\n");
+	{
+		write(1, "rrb\n", 4);
+		b->count[RRA]++;
+	}
 }
 
 void	rrr(t_stack *a, t_stack *b)
 {
 	if (reverse_rotate_stack(a) && reverse_rotate_stack(b))
-		ft_printf("rrr\n");
+	{
+		write(1, "rrr\n", 4);
+		a->count[RRR]++;
+		b->count[RRR]++;
+		
+	}
 }

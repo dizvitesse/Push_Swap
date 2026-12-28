@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
+/*   ops_push.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:49 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:08:00 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 14:56:27 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,18 @@ static int	push_stack(t_stack *from, t_stack *to)
 void	pa(t_stack *a, t_stack *b)
 {
 	if (push_stack(b, a) == 1)
-		ft_printf("pa\n");
+	{
+		write(1, "pa\n", 3);
+		a->count[PA]++;
+	}
+		
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
 	if (push_stack(a, b) == 1)
-		ft_printf("pb\n");
+	{
+		write(1, "pb\n", 3);
+		b->count[PB]++;
+	}
 }

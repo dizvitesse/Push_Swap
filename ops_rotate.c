@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate.c                                           :+:      :+:    :+:   */
+/*   ops_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:58 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:07:48 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 14:53:36 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,17 +30,27 @@ static int	rotate_stack(t_stack *s)
 void	ra(t_stack *a)
 {
 	if (rotate_stack(a) == 1)
-		ft_printf("ra\n");
+	{
+		write(1, "ra\n", 3);
+		a->count[RA]++;
+	}
 }
 
 void	rb(t_stack *b)
 {
 	if (rotate_stack(b) == 1)
-		ft_printf("rb\n");
+	{
+		write(1, "rb\n", 3);
+		b->count[RB]++;
+	}
 }
 
 void	rr(t_stack *a, t_stack *b)
 {
 	if (rotate_stack(a) == 1 && rotate_stack(b) == 1)
-		ft_printf("rr\n");
+	{
+		write(1, "rr\n", 3);
+		a->count[RR]++;
+		b->count[RR]++;
+	}
 }
