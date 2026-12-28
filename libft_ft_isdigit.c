@@ -1,29 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   libft_ft_isdigit.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/13 09:46:55 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/11/13 09:46:56 by yait-elm         ###   ########.fr       */
+/*   Created: 2026/10/12 13:17:12 by yait-elm          #+#    #+#             */
+/*   Updated: 2026/12/28 11:22:08 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-
-int	ft_putstr(const char *s)
+#include "push_swap.h"
+int	ft_isdigit(int c)
 {
-	int	i;
-
-	if (!s)
-		return (write(1, "(null)", 6));
-	i = 0;
-	while (s[i])
-	{
-		if (ft_putchar(s[i]) == -1)
-			return (-1);
-		i++;
-	}
-	return (i);
+	if (c >= 48 && c <= 57)
+		return (1);
+	return (0);
 }

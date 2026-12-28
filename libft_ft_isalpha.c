@@ -1,23 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar.c                                       :+:      :+:    :+:   */
+/*   libft_ft_isalpha.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yait-elm <yait-elm@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/13 09:45:52 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/11/16 14:58:52 by yait-elm         ###   ########.fr       */
+/*   Created: 2026/10/12 13:08:38 by yait-elm          #+#    #+#             */
+/*   Updated: 2026/12/28 11:22:08 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-
-int	ft_putchar(int c)
+#include "push_swap.h"
+int	ft_isalpha(int c)
 {
-	unsigned char	d;
-
-	d = (unsigned char)c;
-	if (write(1, &d, 1) != 1)
-		return (-1);
-	return (1);
+	if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122))
+		return (1);
+	return (0);
 }

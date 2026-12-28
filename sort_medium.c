@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:06:22 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/25 15:13:38 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/28 11:34:49 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void	medium(t_stack *a, t_stack *b)
 		return ;
 	assign_ranks(a);
 	chunk_size = 1;
-	while ((long)chunk_size * chunk_size < a->size)
+	while (chunk_size * chunk_size < a->size)
 		chunk_size++;
 	low = 0;
 	while (a->top)
