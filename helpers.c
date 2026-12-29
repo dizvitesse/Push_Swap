@@ -12,20 +12,6 @@
 
 #include "push_swap.h"
 
-int	is_sorted(t_stack *a)
-{
-	t_node	*current;
-
-	current = a->top;
-	while (current && current->next)
-	{
-		if (current->value > current->next->value)
-			return (0);
-		current = current->next;
-	}
-	return (1);
-}
-
 void	assign_ranks(t_stack *a)
 {
 	t_node	*current;
@@ -44,6 +30,44 @@ void	assign_ranks(t_stack *a)
 		}
 		current = current->next;
 	}
+}
+
+int	find_min(t_stack *a)
+{
+	t_node	*current;
+	int		min_value;
+	int		min_pos;
+	int		pos;
+
+	current = a->top;
+	min_value = current->value;
+	min_pos = 0;
+	pos = 0;
+	while (current)
+	{
+		if (current->value < min_value)
+		{
+			min_value = current->value;
+			min_pos = pos;
+		}
+		current = current->next;
+		pos++;
+	}
+	return (min_pos);
+}
+
+int	is_sorted(t_stack *a)
+{
+	t_node	*current;
+
+	current = a->top;
+	while (current && current->next)
+	{
+		if (current->value > current->next->value)
+			return (0);
+		current = current->next;
+	}
+	return (1);
 }
 
 int	has_dup(t_stack *a)

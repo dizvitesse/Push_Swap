@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:05:38 by rsabbar           #+#    #+#             */
-/*   Updated: 2026/12/28 15:03:41 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/29 12:12:24 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,8 +89,10 @@ void				medium(t_stack *a, t_stack *b);
 void				complex(t_stack *a, t_stack *b);
 void				adaptive_strategy(t_stack *a, t_stack *b, float disorder);
 void				assign_ranks(t_stack *a);
+ int	find_min(t_stack *a);
 float				compute_disorder(t_stack *a);
 int					is_sorted(t_stack *a);
+void				tiny(t_stack *a, t_stack *b);
 
 /* -----------stack------------- */
 t_stack				*stack_init(void);

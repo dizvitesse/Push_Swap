@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:37:55 by yait-elm          #+#    #+#             */
-/*   Updated: 2026/12/28 15:03:14 by rsabbar          ###   ########.fr       */
+/*   Updated: 2026/12/29 12:09:40 by rsabbar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	adaptive_strategy(t_stack *a, t_stack *b, float disorder)
 {
 	if (a->size <= 5)
-		simple(a, b);
+		tiny(a, b);
 	else
 	{
 		if (disorder < 0.2)
