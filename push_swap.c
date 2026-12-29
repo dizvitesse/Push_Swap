@@ -15,9 +15,17 @@
 
 void	parse_flag(char *arg, t_data *data)
 {
+	int strategy;
+
 	if (ft_strncmp(arg, "--bench", ft_strlen(arg) + 1) == 0)
+	{
 		data->config.bench = 1;
-	data->config.strategy = check_strategy(arg);
+		return ;
+	}
+	strategy = check_strategy(arg);
+	if (strategy == -1)
+		exit_error(data);
+	data->config.strategy = strategy;
 }
 
 void	parse_token(char *tok, t_data *data, char **tokens)
@@ -81,16 +89,15 @@ int	main(int argc, char **argv)
 		return (0);
 	stack(&data);
 	parse_args(argc, argv, &data);
-	if (is_sorted(data.a) == 1)
-	{
-		free_data(&data);
-		return (0);
-	}
 	disorder = compute_disorder(data.a);
-	if (data.config.strategy == 0)
-		adaptive_strategy(data.a, data.b, disorder);
-	else
-		strategy_else(&data);
+	if(!is_sorted(data.a))
+	{
+		if (data.config.strategy == 0)
+			adaptive_strategy(data.a, data.b, disorder);
+		else
+			strategy_else(&data);
+	}
 	print_bench(&data, disorder);
 	free_data(&data);
+	return (0);
 }

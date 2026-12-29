@@ -23,7 +23,7 @@ int check_strategy(char *arg)
     else if(ft_strncmp(arg, "--adaptive", ft_strlen(arg) + 1) == 0)
         return (0);
     else
-        return (0);
+        return (-1);
 }
 
 int     arg_is_flag(char *str)
@@ -40,6 +40,8 @@ int     is_valid_input(char *tok)
     i = 0;
     if(tok[i] == '-')
         i++;
+    if(!ft_isdigit(tok[i]))
+        return (0);
     while(tok[i])
     {
         if(!ft_isdigit(tok[i]))

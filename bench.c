@@ -47,7 +47,8 @@ static void    print_ops(int *count)
         putnbr_err(count[i]);
         if(i == PB || i == RRR)
             print_err("\n");
-        print_err(" ");
+        else
+            print_err(" ");
         i++;
     }
 }
@@ -55,10 +56,10 @@ static void    print_ops(int *count)
 static void     print_header(int strategy , int disorder)
 {
     static char *name[4] = {"Adaptive", "Simple", "Medium", "Complex"};
-    static char *complexity[4] = {"", "O(n²)", "O(n√n)", "O(nlogn)"};
+    static char *complexity[4] = {"", "O(n²)", "O(n√n)", "O(n log n)"};
 
     print_err("[bench] disorder:  ");
-    putnbr_err(disorder % 100);
+    putnbr_err(disorder / 100);
     print_err(".");
     if(disorder % 100 < 10)
         print_err("0");
@@ -66,7 +67,9 @@ static void     print_header(int strategy , int disorder)
     print_err("%\n[bench] strategy:  ");
     print_err(name[strategy]);
     print_err(" / ");
-    if(strategy == ADAPTIVE && disorder < 2000)
+    if(strategy == ADAPTIVE && disorder == 0)
+        strategy = 0;
+    else if(strategy == ADAPTIVE && disorder < 2000)
         strategy = SIMPLE;
     else if(strategy == ADAPTIVE && disorder < 5000)
         strategy = MEDIUM;

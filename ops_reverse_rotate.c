@@ -53,17 +53,16 @@ void	rrb(t_stack *b)
 	if (reverse_rotate_stack(b))
 	{
 		write(1, "rrb\n", 4);
-		b->count[RRA]++;
+		b->count[RRB]++;
 	}
 }
 
 void	rrr(t_stack *a, t_stack *b)
 {
-	if (reverse_rotate_stack(a) && reverse_rotate_stack(b))
-	{
-		write(1, "rrr\n", 4);
-		a->count[RRR]++;
-		b->count[RRR]++;
-		
-	}
+	if (!a->top || !a->top->next || !b->top || !b->top->next)
+		return ;
+	reverse_rotate_stack(a);
+	reverse_rotate_stack(b);
+	write(1, "rrr\n", 4);
+	a->count[RRR]++;
 }

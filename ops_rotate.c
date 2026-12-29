@@ -17,7 +17,7 @@ static int	rotate_stack(t_stack *s)
 	t_node	*last_node;
 	t_node	*node;
 
-	if (s->size == 0)
+	if (!s || !s->top || !s->top->next)
 		return (0);
 	node = s->top;
 	last_node = find_last_node(s->top);
@@ -47,10 +47,9 @@ void	rb(t_stack *b)
 
 void	rr(t_stack *a, t_stack *b)
 {
-	if (rotate_stack(a) == 1 && rotate_stack(b) == 1)
+	if (rotate_stack(a) == 1 || rotate_stack(b) == 1)
 	{
 		write(1, "rr\n", 3);
 		a->count[RR]++;
-		b->count[RR]++;
 	}
 }

@@ -47,10 +47,9 @@ void	sb(t_stack *b)
 
 void	ss(t_stack *a, t_stack *b)
 {
-	if (swap_stack(a) && swap_stack(b))
+	if (swap_stack(a) || swap_stack(b))
 	{
 		write(1, "ss\n", 3);
 		a->count[SS]++;
-		b->count[SS]++;
 	}
 }

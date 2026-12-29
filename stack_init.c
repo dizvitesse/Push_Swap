@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: rsabbar <rsabbar@student.1337.ma>            +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:11:14 by yait-elm          #+#    #+#             */
 /*   Updated: 2026/12/25 15:15:20 by rsabbar          ###   ########.fr       */
@@ -52,8 +52,6 @@ void    add_node_back(t_node **head, t_node *new)
         return ;
     }
     last_node = find_last_node(*head);
-    if(!last_node)
-        (*head)->next = new;
     last_node->next = new;
 }
 
